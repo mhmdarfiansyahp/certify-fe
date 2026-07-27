@@ -23,8 +23,11 @@ import {
     toastError,
 } from "../utils/alert";
 import { cn } from "../utils/utils";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 export default function ProfilePage() {
+    usePageTitle("Profile Account");
+
     const [loading, setLoading] = useState(true);
     const [isEdit, setIsEdit] = useState(false);
     const [saving, setSaving] = useState(false);

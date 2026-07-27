@@ -1,6 +1,6 @@
 import type { MahasiswaAsesmen, StatusAsesmen } from "../../types/asesmen";
 import { useState, useEffect, useRef } from "react";
-import { FiUpload, FiFileText, FiEye, FiDownload, FiRefreshCw } from "react-icons/fi";
+import { FiUpload, FiFileText, FiEye, FiRefreshCw } from "react-icons/fi";
 
 interface RowProps {
     mhs: MahasiswaAsesmen;
@@ -45,10 +45,10 @@ export default function AsesmenTableRow({ mhs, index, file, onChangeStatus, onUp
                     onChange={(e) => onChangeStatus(mhs.id, e.target.value as StatusAsesmen)}
                     className="w-full rounded-xl border border-gray-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-200 disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed"
                 >
-                    <option value="">Pilih Hasil</option>
-                    <option value="Kompeten">Kompeten</option>
-                    <option value="Tidak Kompeten">Tidak Kompeten</option>
-                    <option value="Tidak Hadir">Tidak Hadir</option>
+                    <option value="">Select Result</option>
+                    <option value="Kompeten">Competent</option>
+                    <option value="Tidak Kompeten">Not Competent</option>
+                    <option value="Tidak Hadir">Absent</option>
                 </select>
             </td>
             <td className="px-5 py-4">
@@ -56,7 +56,7 @@ export default function AsesmenTableRow({ mhs, index, file, onChangeStatus, onUp
                 {!membutuhkanBukti ? (
                     <div className="border border-dashed border-gray-200 bg-gray-50 rounded-xl p-3.5 text-center text-gray-400 cursor-not-allowed select-none">
                         <p className="text-sm font-medium">
-                            {mhs.status ? "Tidak memerlukan bukti" : "Pilih status Kompeten untuk upload"}
+                            {mhs.status ? "No proof required" : "Select 'Competent' status to upload"}
                         </p>
                     </div>
                 ) : file || mhs.bukti_pendukung ? (
@@ -75,7 +75,7 @@ export default function AsesmenTableRow({ mhs, index, file, onChangeStatus, onUp
                             )}
                             <div className="flex-1 min-w-0">
                                 <p className="text-sm font-medium text-gray-700 truncate">
-                                    {file ? file.name : mhs.bukti_pendukung?.split('/').pop() || "Bukti Pendukung"}
+                                    {file ? file.name : mhs.bukti_pendukung?.split('/').pop() || "Supporting Document"}
                                 </p>
                                 <div className="flex items-center gap-2 mt-1">
                                     {file && (
@@ -102,7 +102,7 @@ export default function AsesmenTableRow({ mhs, index, file, onChangeStatus, onUp
                             {!isRowDisabled && (
                                 <label
                                     className="cursor-pointer p-2 rounded-lg border bg-blue-50 text-blue-700 hover:bg-blue-100 transition"
-                                    title="Ganti File"
+                                    title="Change File"
                                 >
                                     <input
                                         type="file"
@@ -128,7 +128,7 @@ export default function AsesmenTableRow({ mhs, index, file, onChangeStatus, onUp
                             <div className="flex justify-center mb-1">
                                 <FiUpload size={18} className="text-blue-600" />
                             </div>
-                            <p className="text-sm font-semibold text-blue-700">Upload Bukti Kompetensi</p>
+                            <p className="text-sm font-semibold text-blue-700">Upload Competency Proof</p>
                             <p className="text-xs text-gray-500 mt-0.5">PDF, JPG, PNG · Max 5MB</p>
                         </div>
                     </label>

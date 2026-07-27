@@ -14,8 +14,11 @@ import { toastSuccess, toastError, confirmDialog } from "../utils/alert";
 import type { Sertifikasi } from "../types/sertifikasi";
 import TableSkeleton from "../components/ui/TableSkeleton";
 import { Link } from "react-router-dom";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 export default function SertifikasiPage() {
+  usePageTitle ("Certification")
+
   const [data, setData] = useState<Sertifikasi[]>([]);
   const [loading, setLoading] = useState(true);
 

@@ -5,8 +5,10 @@ import logoCertify from "../assets/certify_logo-removebg-preview.svg";
 import { login } from "../service/authService";
 import type { LoginRequest } from "../types/auth";
 import { useNavigate } from "react-router-dom";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 export default function LoginPage() {
+  usePageTitle("")
   const navigate = useNavigate();
 
   const [form, setForm] = useState<LoginRequest>({
@@ -101,7 +103,7 @@ export default function LoginPage() {
           <div className="flex justify-end mb-4">
             <button
               type="button"
-              onClick={() => navigate("/forgot-password")} 
+              onClick={() => navigate("/forgot-password")}
               className="text-xs text-gray-500 hover:text-indigo-600 transition"
             >
               Forgot password?
@@ -129,8 +131,8 @@ export default function LoginPage() {
 
           <button
             type="button"
-            className="w-full py-3 rounded-xl border border-gray-200 bg-white hover:bg-gray-50
-            text-gray-700 font-medium transition"
+            onClick={() => navigate("/verify-certificate")} // 👈 Tambahkan ini
+            className="w-full py-3 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 font-medium transition"
           >
             Certificate Verification
           </button>

@@ -31,9 +31,9 @@ export default function AsesmenTable({
                     <tr>
                         <th className="px-5 py-3 text-left">No</th>
                         <th className="px-5 py-3 text-left">NIM</th>
-                        <th className="px-5 py-3 text-left">Nama</th>
-                        <th className="px-5 py-3 text-left w-72">Hasil Asesmen</th>
-                        <th className="px-5 py-3 text-left min-w-[320px]">Bukti Sertifikasi</th>
+                        <th className="px-5 py-3 text-left">Name</th>
+                        <th className="px-5 py-3 text-left w-72">Assessment Result</th>
+                        <th className="px-5 py-3 text-left min-w-[320px]">Certification Proof</th>
                     </tr>
                 </thead>
 
@@ -52,7 +52,7 @@ export default function AsesmenTable({
                     ) : (
                         <tr>
                             <td colSpan={5} className="text-center py-12 text-gray-400">
-                                Tidak ada data mahasiswa
+                                No student data available
                             </td>
                         </tr>
                     )}

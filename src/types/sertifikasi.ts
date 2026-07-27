@@ -13,3 +13,11 @@ export interface Sertifikasi {
     nama_prodi: string;
   };
 }
+
+export interface SertifikasiVerificationResult {
+  certificate_number: string;
+  student_name: string;
+  competency_name: string;
+  issue_date: string;
+  status: "valid" | "expired" | "invalid";
+}

@@ -1,11 +1,14 @@
 import api from "../api/axios";
 import type { Sertifikasi } from "../types/sertifikasi";
 
-export const getSertifikasi = async () => {
-  console.log("GET SERTIFIKASI DIPANGGIL");
-
-  const res = await api.get("/sertifikasi");
-  return res.data;
+export const getSertifikasi = async (prodiId?: string) => {
+  const response = await api.get('/sertifikasi', {
+    params: {
+      all: true,    
+      prodi_id: prodiId
+    }
+  });
+  return response.data;
 };
 
 export const createSertifikasi = async (data: Sertifikasi) => {

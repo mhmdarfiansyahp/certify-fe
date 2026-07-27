@@ -11,8 +11,11 @@ import {
 import { toastSuccess, toastError, confirmDialog } from "../utils/alert";
 import TableSkeleton from "../components/ui/TableSkeleton";
 import { Link } from "react-router-dom";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 export default function ProdiPage() {
+  usePageTitle("Study Program");
+
   const [data, setData] = useState<Prodi[]>([]);
 
   const [openModal, setOpenModal] = useState(false);

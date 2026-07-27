@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import ChartSection from "../components/dashboard/ChartSection";
 import FilterBar from "../components/dashboard/FilterBar";
 import { getSertifikasi } from "../service/sertifikasiService";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 import type {
   DashboardKompetensi,
@@ -25,9 +26,9 @@ import {
 import { cn } from "../utils/utils";
 
 export default function Dashboard() {
+  usePageTitle("Dashboard");
 
-  const [data, setData] =
-    useState<DashboardKompetensi[]>([]);
+  const [data, setData] = useState<DashboardKompetensi[]>([]);
 
   const [year, setYear] = useState("");
   const [prodi, setProdi] = useState("");
@@ -35,17 +36,19 @@ export default function Dashboard() {
   const [sertifikasiList, setSertifikasiList] = useState([]);
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
 
-
   useEffect(() => {
     fetchDashboard();
     fetchSertifikasi();
   }, []);
 
-  const fetchSertifikasi = async () => {
+  // 1. TAMBAHKAN PARAMETER prodi_id (OPSIONAL)
+  const fetchSertifikasi = async (prodi_id?: string) => {
     try {
-      const res = await getSertifikasi();
+      const res = await getSertifikasi(prodi_id);
 
-      setSertifikasiList(res.data);
+      // Mengecek apakah struktur response berupa { data: [...] } atau array langsung
+      const list = Array.isArray(res) ? res : (res.data || []);
+      setSertifikasiList(list);
 
     } catch (err) {
       console.error(err);
@@ -183,15 +186,21 @@ export default function Dashboard() {
         <div className="flex-1">
           <FilterBar
             sertifikasiList={sertifikasiList}
-            onChange={(year, prodi, sertifikasi) => {
-              setYear(year);
-              setProdi(prodi);
-              setSertifikasi(sertifikasi);
+            onChange={(newYear, newProdi, newSertifikasi) => {
+              let updatedSertifikasi = newSertifikasi;
 
+              if (newProdi !== prodi) {
+                fetchSertifikasi(newProdi);
+                updatedSertifikasi = "";
+              }
+
+              setYear(newYear);
+              setProdi(newProdi);
+              setSertifikasi(updatedSertifikasi);
               fetchDashboard(
-                year,
-                sertifikasi,
-                prodi
+                newYear,
+                updatedSertifikasi,
+                newProdi
               );
             }}
           />

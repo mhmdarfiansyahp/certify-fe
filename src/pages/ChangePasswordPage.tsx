@@ -11,12 +11,15 @@ import {
 import { cn } from "../utils/utils";
 import { changePassword } from "../service/userService";
 import { toastSuccess, toastError } from "../utils/alert";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 interface ApiErrors {
     [key: string]: string[] | undefined;
 }
 
 export default function ChangePasswordPage() {
+    usePageTitle("Change Password")
+    
     const navigate = useNavigate();
 
     const [formData, setFormData] = useState({

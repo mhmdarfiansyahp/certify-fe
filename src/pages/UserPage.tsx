@@ -15,8 +15,11 @@ import {
 
 import { toastSuccess, toastError, confirmDialog } from "../utils/alert";
 import { Link } from "react-router-dom";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 export default function UserPage() {
+  usePageTitle("User")
+
   const [data, setData] = useState<User[]>([]);
   const [openModal, setOpenModal] = useState(false);
   const [selected, setSelected] = useState<User | null>(null);
@@ -30,7 +33,7 @@ export default function UserPage() {
   const handleEdit = (user: User) => {
     setSelected(user);
     setOpenModal(true);
-  };
+  }
 
   const handleDelete = async (id: number) => {
     const result = await confirmDialog();

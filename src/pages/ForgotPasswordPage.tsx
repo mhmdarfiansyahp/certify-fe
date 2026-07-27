@@ -4,8 +4,11 @@ import { FiArrowLeft } from "react-icons/fi";
 import logoCertify from "../assets/certify_logo-removebg-preview.svg";
 import { forgotPassword } from "../service/authService";
 import { toastSuccess } from "../utils/alert";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 export default function ForgotPasswordPage() {
+  usePageTitle("Forgot Password")
+  
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
