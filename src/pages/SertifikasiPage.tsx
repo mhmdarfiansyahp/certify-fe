@@ -60,8 +60,8 @@ export default function SertifikasiPage() {
         await deleteSertifikasi(id);
         await toastSuccess("Data deleted successfully");
         fetchData();
-      } catch (err) {
-        await toastError("Failed to delete data");
+      } catch (err: any) {
+        await toastError(err.response?.data?.message || "Failed to delete data");
       }
     }
   };

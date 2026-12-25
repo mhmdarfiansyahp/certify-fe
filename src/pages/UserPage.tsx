@@ -43,8 +43,8 @@ export default function UserPage() {
         await deleteUser(id);
         await toastSuccess("User deleted successfully");
         fetchUsers();
-      } catch (err) {
-        await toastError("Failed to delete user");
+      } catch (err: any) {
+        await toastError(err.response?.data?.message || "Failed to delete user");
       }
     }
   };

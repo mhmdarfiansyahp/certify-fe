@@ -14,7 +14,10 @@ export default function UserModal({ user, onClose, onSave }: any) {
     username: user?.username || "",
     email: user?.email || "",
     role: user?.role || "",
-    prodi_id: user?.prodi_id || "",
+    prodi_id:
+      user?.role === "instruktur" && user?.prodiYangDiampu?.length
+        ? user.prodiYangDiampu[0]
+        : user?.prodi_id || "",
     status: user?.status ?? true,
     password: "",
     nim: user?.nim || "",
@@ -205,7 +208,7 @@ export default function UserModal({ user, onClose, onSave }: any) {
 
           {form.role === "mahasiswa" && (
             <div>
-              <label className="text-sm text-gray-600">NIM</label>
+              <label className="text-sm text-gray-600">Student ID</label>
 
               <input
                 className="w-full mt-1 p-2 border rounded-lg focus:outline-none"
@@ -218,7 +221,7 @@ export default function UserModal({ user, onClose, onSave }: any) {
 
           {(form.role === "admin" || form.role === "instruktur") && (
             <div>
-              <label className="text-sm text-gray-600">NIP</label>
+              <label className="text-sm text-gray-600">Employee ID</label>
 
               <input
                 className="w-full mt-1 p-2 border rounded-lg focus:outline-none"

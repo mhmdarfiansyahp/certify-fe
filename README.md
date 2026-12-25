@@ -1,73 +1,79 @@
-# React + TypeScript + Vite
+# certify-fe
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Certificate and competency management system frontend — a React SPA for Admin, Instructor, and Student roles.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Vite · React · TypeScript (strict) · Tailwind CSS v4 · React Router DOM v7 · Axios · SweetAlert2 · Lucide / React Icons
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+cp .env.example .env   # set VITE_API_URL to your backend
+npm run dev             # http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Environment variables
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Variable | Default | Purpose |
+|---|---|---|
+| `VITE_API_URL` | `http://127.0.0.1:8000/api` | Base URL the Axios client sends requests to |
+| `VITE_BASE_URL` | — | Reserved, currently unused |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Scripts
+
+```bash
+npm run dev        # Vite dev server
+npm run build      # tsc -b && vite build (typecheck before bundling)
+npm run lint       # eslint .
+npm run preview    # preview the production build locally
 ```
+
+No test runner or CI pipeline is configured.
+
+## Project Structure
+
+```
+src/
+├── main.tsx               # React entry point
+├── App.tsx                # Root component wrapping AppRoutes
+├── routes/
+│   ├── AppRoutes.tsx      # Route definitions
+│   └── ProtectedRoute.tsx # Role-based route guard (reads localStorage)
+├── api/axios.ts           # Axios instance: auth header injection, 401 handling
+├── service/               # One file per entity: auth, user, prodi, sertifikasi, asesmen...
+├── types/                 # Domain TypeScript interfaces
+├── utils/                 # SweetAlert2 helpers (alert.ts) and validators/
+├── components/            # UI grouped by feature (users, prodi, sertifikasi, asesmen, kompetensi, scanCertificate, layout, ui)
+└── pages/                 # Route-level page components
+```
+
+Path alias: `@/*` → `./src/*` (see `tsconfig.json`, `vite.config.ts`).
+
+## Auth & Roles
+
+1. `LoginPage` calls `POST /login`, storing `token` and `user` in `localStorage`.
+2. `ProtectedRoute` reads `localStorage.user.role` and allows/redirects per route:
+   - **admin** — `/dashboard`, `/prodi`, `/sertifikasi`, `/pengguna`, `/profile`, `/change-password`
+   - **instruktur** — `/dashboard`, `/asesmen`, `/profile`, `/change-password`
+   - **mahasiswa** — `/status-kompetensi`, `/profile`, `/change-password`
+3. The Axios request interceptor attaches `Authorization: Bearer <token>`.
+4. The response interceptor clears `localStorage` and redirects to `/login` on `401`.
+
+## Deployment
+
+```bash
+npm run build     # outputs static assets to dist/
+npm run preview   # sanity-check the build locally
+```
+
+`dist/` is a static bundle — serve it with any static host or web server, and point `VITE_API_URL` (set at build time) at the production API.
+
+## Notes
+
+- Tailwind v4 is configured via `@tailwindcss/vite` and `@import "tailwindcss";` in `src/index.css`; there is no `tailwind.config.js`.
+- No global state store — state lives in local hooks and `localStorage`; cross-component sync uses manual events (e.g. `userProfileUpdated`).
+- UI labels, validation messages, and alerts are in Indonesian.
+
+See `AGENTS.md` for conventions agents (and contributors) should follow when working in this codebase.

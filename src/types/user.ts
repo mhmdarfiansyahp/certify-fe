@@ -8,6 +8,7 @@ export interface User {
   prodi_id?: number | null;
   nim?: string | null;
   nip?: string | null;
+  prodiYangDiampu?: number[] | null;
   prodi?: {
     id: number;
     nama_prodi: string;

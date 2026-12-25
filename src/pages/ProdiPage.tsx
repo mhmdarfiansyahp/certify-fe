@@ -35,9 +35,13 @@ export default function ProdiPage() {
   const handleDelete = async (id: number) => {
     const result = await confirmDialog();
     if (result.isConfirmed) {
-      await deleteProdi(id);
-      await toastSuccess("Data deleted successfully");
-      fetchProdi();
+      try {
+        await deleteProdi(id);
+        await toastSuccess("Data deleted successfully");
+        fetchProdi();
+      } catch (err: any) {
+        await toastError(err.response?.data?.message || "Failed to delete data");
+      }
     }
   };
 

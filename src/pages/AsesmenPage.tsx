@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getSertifikasiProdi } from "../service/sertifikasiService";
 import { FiClipboard } from "react-icons/fi";
 import type { Sertifikasi } from "../types/sertifikasi";
@@ -30,6 +30,7 @@ export default function AsesmenPage() {
   const [sertifikasiList, setSertifikasiList] = useState<Sertifikasi[]>([]);
   const [sertifikasiId, setSertifikasiId] = useState<number | null>(null);
   const [files, setFiles] = useState<FileMap>({});
+  const lockedIds = useRef<Set<number>>(new Set());
 
   const fetchData = async () => {
     if (!sertifikasiId) return;
@@ -41,6 +42,9 @@ export default function AsesmenPage() {
 
       setSertifikasi(result.sertifikasi);
       setData(result.data);
+      lockedIds.current = new Set(
+        result.data.filter((mhs: MahasiswaAsesmen) => mhs.status).map((mhs: MahasiswaAsesmen) => mhs.id)
+      );
     } catch (error) {
       console.error(error);
       await toastError("Failed to fetch student data");
@@ -102,17 +106,25 @@ export default function AsesmenPage() {
   };
 
   const handleSave = async () => {
-    try {
-      for (const mhs of data) {
-        if (mhs.status === "Kompeten" && !files[mhs.id]) {
-          return toastError(`Certification proof for ${mhs.nama} is required`);
-        }
-      }
+    const newlyFilled = data.filter(
+      (mhs) => !lockedIds.current.has(mhs.id) && mhs.status
+    );
 
+    if (newlyFilled.length === 0) {
+      return toastError("No new assessment to save");
+    }
+
+    for (const mhs of newlyFilled) {
+      if (mhs.status === "Kompeten" && !files[mhs.id]) {
+        return toastError(`Certification proof for ${mhs.nama} is required`);
+      }
+    }
+
+    try {
       const formData = new FormData();
       formData.append("sertifikasi_id", String(sertifikasi?.id));
       formData.append("tanggal_asesmen", new Date().toISOString().split("T")[0]);
-      data.forEach((mhs, index) => {
+      newlyFilled.forEach((mhs, index) => {
         formData.append(`asesmens[${index}][user_id]`, String(mhs.id));
         formData.append(`asesmens[${index}][status_kompetensi]`, mhs.status || "");
         formData.append(`asesmens[${index}][catatan]`, "");
@@ -125,9 +137,9 @@ export default function AsesmenPage() {
       await fetchData();
 
       toastSuccess("Assessment saved successfully");
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
-      toastError("Failed to save assessment");
+      toastError(error.response?.data?.message || "Failed to save assessment");
     }
   };
 
