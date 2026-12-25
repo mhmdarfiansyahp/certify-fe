@@ -1,5 +1,9 @@
-export const validateUser = (form: any) => {
+export const validateUser = (form: any, isEdit: boolean) => {
   const errors: any = {};
+
+  if (!isEdit && !form.password?.trim()) {
+    errors.password = "Password is required";
+  }
 
   if (!form.name?.trim()) {
     errors.name = "Name is required";

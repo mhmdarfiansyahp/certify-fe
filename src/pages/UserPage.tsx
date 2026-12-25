@@ -61,8 +61,8 @@ export default function UserPage() {
 
       fetchUsers();
       setOpenModal(false);
-    } catch (err) {
-      await toastError("An error occurred");
+    } catch (err: any) {
+      await toastError(err.response?.data?.message || "An error occurred");
     }
   };
 

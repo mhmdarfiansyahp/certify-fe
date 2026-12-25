@@ -16,7 +16,13 @@ export default function ProtectedRoute({
   }
 
   if (!allowedRoles.includes(user.role)) {
-    return <Navigate to="/dashboard" replace />;
+    const roleHome: Record<string, string> = {
+      admin: "/dashboard",
+      instruktur: "/dashboard",
+      mahasiswa: "/status-kompetensi",
+    };
+
+    return <Navigate to={roleHome[user.role] ?? "/login"} replace />;
   }
 
   return children;

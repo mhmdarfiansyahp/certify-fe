@@ -17,6 +17,8 @@ export default function UserModal({ user, onClose, onSave }: any) {
     prodi_id: user?.prodi_id || "",
     status: user?.status ?? true,
     password: "",
+    nim: user?.nim || "",
+    nip: user?.nip || "",
   });
 
   useEffect(() => {
@@ -34,17 +36,20 @@ export default function UserModal({ user, onClose, onSave }: any) {
   }, []);
 
   const handleSubmit = () => {
-    const err = validateUser(form);
+    const err = validateUser(form, isEdit);
     setErrors(err);
     if (Object.keys(err).length > 0) return;
 
-    const payload = {
+    const payload: any = {
       ...form,
       status: isEdit ? form.status : true,
     };
 
+    if (isEdit && !form.password) {
+      delete payload.password;
+    }
+
     onSave(payload);
-    onClose();
   };
 
   return (
@@ -189,9 +194,40 @@ export default function UserModal({ user, onClose, onSave }: any) {
               value={form.password}
               onChange={(e) => {
                 setForm({ ...form, password: e.target.value });
+                clearField(setErrors, "password");
               }}
             />
+
+            {errors.password && (
+              <p className="text-red-500 text-xs mt-1">{errors.password}</p>
+            )}
           </div>
+
+          {form.role === "mahasiswa" && (
+            <div>
+              <label className="text-sm text-gray-600">NIM</label>
+
+              <input
+                className="w-full mt-1 p-2 border rounded-lg focus:outline-none"
+                placeholder="NIM"
+                value={form.nim}
+                onChange={(e) => setForm({ ...form, nim: e.target.value })}
+              />
+            </div>
+          )}
+
+          {(form.role === "admin" || form.role === "instruktur") && (
+            <div>
+              <label className="text-sm text-gray-600">NIP</label>
+
+              <input
+                className="w-full mt-1 p-2 border rounded-lg focus:outline-none"
+                placeholder="NIP"
+                value={form.nip}
+                onChange={(e) => setForm({ ...form, nip: e.target.value })}
+              />
+            </div>
+          )}
         </div>
 
         <div className="p-5 flex justify-end gap-2">
