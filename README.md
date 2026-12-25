@@ -2,6 +2,8 @@
 
 Certificate and competency management system frontend — a React SPA for Admin, Instructor, and Student roles.
 
+Backend API: [certify-be](https://github.com/mhmdarfiansyahp/certify-be)
+
 ## Stack
 
 Vite · React · TypeScript (strict) · Tailwind CSS v4 · React Router DOM v7 · Axios · SweetAlert2 · Lucide / React Icons
