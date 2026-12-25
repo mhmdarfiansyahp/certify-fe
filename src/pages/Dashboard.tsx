@@ -272,8 +272,8 @@ export default function Dashboard() {
               </h2>
             </div>
 
-            <p className="text-sm text-emerald-600">
-              ↗ +12% from last semester
+            <p className="text-sm text-gray-500">
+              Across {data.length} study {data.length === 1 ? "program" : "programs"}
             </p>
           </div>
 
@@ -350,7 +350,7 @@ export default function Dashboard() {
             </div>
 
             <p className="text-sm text-gray-500">
-              Active study programs list
+              Students awaiting assessment
             </p>
           </div>
         </div>

@@ -74,6 +74,5 @@ npm run preview   # sanity-check the build locally
 
 - Tailwind v4 is configured via `@tailwindcss/vite` and `@import "tailwindcss";` in `src/index.css`; there is no `tailwind.config.js`.
 - No global state store — state lives in local hooks and `localStorage`; cross-component sync uses manual events (e.g. `userProfileUpdated`).
-- UI labels, validation messages, and alerts are in Indonesian.
 
 See `AGENTS.md` for conventions agents (and contributors) should follow when working in this codebase.

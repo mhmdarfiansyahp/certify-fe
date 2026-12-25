@@ -52,7 +52,7 @@ export default function Sidebar({ user, isOpen, setIsOpen }: SidebarProps) {
           <img
             src={logoCertify}
             alt="Certify Icon"
-            className="h-14 w-auto object-contain transform hover:rotate-6 transition-transform duration-300"
+            className="h-14 w-auto object-contain brightness-0 invert transform hover:rotate-6 transition-transform duration-300"
           />
 
           <span className="font-bold text-xl tracking-wide text-white">

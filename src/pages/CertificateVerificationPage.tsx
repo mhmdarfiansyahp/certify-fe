@@ -109,7 +109,7 @@ export default function CertificateVerificationPage() {
 
                     <div className="mt-2">
                         <span className="text-xs text-gray-500 bg-gray-200/60 py-1 px-4 rounded-full inline-block">
-                            Log in to manage assessment data and certificates
+                            Public certificate check, no login required
                         </span>
                     </div>
                 </div>

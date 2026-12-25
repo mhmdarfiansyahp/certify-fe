@@ -30,7 +30,7 @@ export default function AsesmenTable({
                 <thead className="bg-gray-50 text-gray-600">
                     <tr>
                         <th className="px-5 py-3 text-left">No</th>
-                        <th className="px-5 py-3 text-left">NIM</th>
+                        <th className="px-5 py-3 text-left">Student ID</th>
                         <th className="px-5 py-3 text-left">Name</th>
                         <th className="px-5 py-3 text-left w-72">Assessment Result</th>
                         <th className="px-5 py-3 text-left min-w-[320px]">Certification Proof</th>

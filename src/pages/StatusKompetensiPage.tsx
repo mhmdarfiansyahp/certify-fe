@@ -54,7 +54,7 @@ export default function StatusKompetensiPage() {
                         </h2>
 
                         <p className="text-sm text-gray-500">
-                            Total {data.length} certifications
+                            {data.length} {data.length === 1 ? "certification" : "certifications"}
                         </p>
                     </div>
                 </div>

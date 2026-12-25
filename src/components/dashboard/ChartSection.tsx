@@ -94,7 +94,7 @@ export default function ChartSection({ data }: Props) {
       y: {
         beginAtZero: true,
         ticks: {
-          stepSize: 1,
+          precision: 0,
           color: "#6b7280",
         },
         grid: {

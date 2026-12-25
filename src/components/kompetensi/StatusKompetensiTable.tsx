@@ -43,6 +43,17 @@ export default function StatusKompetensiTable({ data }: Props) {
         }
     };
 
+    const getLevelLabel = (level: string) => {
+        switch (level?.toLowerCase()) {
+            case "nasional":
+                return "National";
+            case "internasional":
+                return "International";
+            default:
+                return level;
+        }
+    };
+
     const handleDownload = async (id: number, nama: string) => {
         try {
             setDownloadingId(id);
@@ -111,7 +122,7 @@ export default function StatusKompetensiTable({ data }: Props) {
                                 </td>
 
                                 <td className="p-3 md:p-4 text-gray-600 text-sm">
-                                    {item.level}
+                                    {getLevelLabel(item.level)}
                                 </td>
 
                                 <td className="p-3 md:p-4 text-gray-600 text-sm whitespace-nowrap">
