@@ -1,4 +1,4 @@
-# certify -fe
+# certify-fe
 
 Certificate and competency management system frontend — a React SPA for Admin, Instructor, and Student roles.
 
